@@ -17,6 +17,7 @@
 const THEME_KEY = 'hola-theme-v1';
 const THEME_IDS = ['classic', 'ocean', 'midnight', 'pastel', 'sunset', 'mono'];
 document.documentElement.dataset.theme = 'classic';
+if (navigator.standalone === true) document.documentElement.classList.add('ios-standalone');
 try {
   const savedTheme = localStorage.getItem(THEME_KEY);
   if (THEME_IDS.includes(savedTheme)) document.documentElement.dataset.theme = savedTheme;
@@ -97,6 +98,10 @@ main{position:relative;background:var(--bg);border-radius:22px 22px 0 0;margin-t
 .wrap{display:flex;flex-direction:column;gap:22px;width:100%;max-width:640px;margin:0 auto}
 main .wrap{animation:rise .22s ease-out}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nav-bg);border-top:.5px solid var(--line);padding:0 var(--safe-r) var(--safe-b) var(--safe-l)}
+/* On iOS standalone, the layout viewport can start too short on pages that don't scroll.
+   Use the full app height for both the page and the bar's anchor, with the inset inside the bar. */
+.ios-standalone body:not(.in-session){min-height:100vh}
+.ios-standalone .tabbar{top:100vh;bottom:auto;transform:translateY(-100%)}
 @media (hover:hover) and (pointer:fine) and (display-mode:browser){
   .tabbar{background:color-mix(in srgb,var(--nav-bg) 87%,transparent);-webkit-backdrop-filter:saturate(150%) blur(14px);backdrop-filter:saturate(150%) blur(14px)}
 }
