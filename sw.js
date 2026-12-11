@@ -1,9 +1,9 @@
 /* Zachowaj cały pakiet aplikacji i listę słówek do nauki offline. */
 const scope = new URL(self.registration.scope);
 const prefix = 'hola:' + scope.pathname + ':';
-const CACHE = prefix + 'v4';
+const CACHE = prefix + 'v5';
 const ASSETS = [
-  './', './index.html', './study.js', './themes.css', './numbers.css', './slowka.txt',
+  './', './index.html', './study.js', './rooms.js', './themes.css', './numbers.css', './slowka.txt',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'
 ].map(path => new URL(path, scope).href);
 const files = new Set(ASSETS);

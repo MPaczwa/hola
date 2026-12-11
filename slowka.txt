@@ -171,3 +171,72 @@ tú puedes ; puedes = ty możesz
 nosotros / nosotras podemos ; nosotros podemos ; nosotras podemos ; podemos = my możemy
 vosotros / vosotras podéis ; vosotros podéis ; vosotras podéis ; podéis = wy możecie
 ellos / ellas / ustedes pueden ; ellos pueden ; ellas pueden ; ustedes pueden ; pueden = oni / one mogą, państwo mogą ; oni mogą ; one mogą ; państwo mogą
+
+[Dom i wyposażenie | La casa | Pomieszczenia, meble i sprzęty domowe.]
+la cocina = kuchnia
+la habitación ; el cuarto = pokój ; pomieszczenie
+el dormitorio = sypialnia
+el estudio = gabinet ; pokój do pracy | W mieszkaniu to pokój przeznaczony do pracy lub nauki.
+la terraza = taras
+el cuarto de baño ; el baño = łazienka
+el salón ; la sala de estar = salon ; pokój dzienny
+el mueble = mebel
+el sofá = sofa ; kanapa
+el sillón = fotel
+la estantería = regał ; regał na książki
+la lámpara = lampa ; lampka
+la cama = łóżko
+la mesilla de noche ; la mesa de noche ; la mesita de noche = stolik nocny ; szafka nocna
+el armario = szafa
+el lavabo = umywalka
+la ducha = prysznic ; natrysk
+la bañera = wanna
+el inodoro = toaleta ; sedes ; muszla klozetowa
+el espejo = lustro
+el fregadero = zlew ; zlewozmywak
+la nevera ; el frigorífico = lodówka ; chłodziarka
+la lavadora = pralka
+el lavavajillas = zmywarka ; zmywarka do naczyń
+el horno = piekarnik
+
+[Wyrażenia z tener | Tengo… | Powiedz, jak się czujesz i co masz.]
+Tengo hambre. = Jestem głodny. ; Jestem głodna. ; Chce mi się jeść.
+Tengo calor. = Jest mi gorąco. ; Gorąco mi.
+Tengo sed. = Chce mi się pić. ; Jestem spragniony. ; Jestem spragniona.
+Tengo dos buenos amigos. = Mam dwóch dobrych przyjaciół. ; Mam dwóch dobrych kolegów.
+Tengo 10 años. ; Tengo diez años. = Mam 10 lat. ; Mam dziesięć lat.
+Tengo un coche. = Mam samochód. ; Mam auto.
+Tengo sueño. = Chce mi się spać. ; Jestem senny. ; Jestem senna.
+Tengo una casa grande. = Mam duży dom.
+
+[Położenie | ¿Dónde está? | Powiedz, gdzie coś się znajduje.]
+delante de = przed ; z przodu | El sillón está delante del sofá. Fotel stoi przed sofą.
+al lado de = obok ; tuż obok | La mesilla está al lado de la cama. Stolik nocny stoi obok łóżka.
+cerca de = blisko ; w pobliżu | La terraza está cerca de la cocina. Taras jest blisko kuchni.
+entre… y… ; entre ... y ... ; entre … y … = między… a… ; pomiędzy… a… ; między ; pomiędzy ; między ... a ... | El sillón está entre la mesa y el sofá. Fotel stoi między stołem a sofą.
+a la izquierda de = na lewo od ; po lewej stronie ; po lewej stronie od | El horno está a la izquierda de la nevera. Piekarnik jest na lewo od lodówki.
+a la derecha de = na prawo od ; po prawej stronie ; po prawej stronie od | La nevera está a la derecha del horno. Lodówka jest na prawo od piekarnika.
+encima de = na ; nad ; na wierzchu | La lámpara está encima de la mesa. Lampa stoi na stole.
+debajo de = pod ; poniżej | El gato está debajo de la mesa. Kot jest pod stołem.
+detrás de = za ; z tyłu | La silla está detrás de la mesa. Krzesło stoi za stołem.
+lejos de = daleko od ; z dala od | Mi casa está lejos del centro. Mój dom jest daleko od centrum.
+
+[Dom i okolica | Mi barrio | Opisz mieszkanie, ulicę i najbliższą okolicę.]
+hay = jest ; są ; znajduje się ; znajdują się | En mi barrio hay un parque. W mojej dzielnicy jest park.
+muy = bardzo | Mi calle es muy tranquila. Moja ulica jest bardzo spokojna.
+mucho ; mucha ; muchos ; muchas = dużo ; wiele | Mucho espacio, mucha luz, muchos parques, muchas casas.
+poco ; poca ; pocos ; pocas = mało ; niewiele | Poco espacio, poca luz, pocos parques, pocas casas.
+la calle = ulica
+el parque = park
+el barrio = dzielnica ; osiedle
+el ático = mieszkanie na ostatnim piętrze ; apartament na ostatnim piętrze ; penthouse
+la parada de metro ; la parada del metro ; la estación de metro = przystanek metra ; stacja metra
+Vivo en una ciudad pequeña. ; Vivo en una pequeña ciudad. = Mieszkam w małym mieście.
+En mi casa hay dos dormitorios. = W moim domu są dwie sypialnie. ; W moim domu znajdują się dwie sypialnie.
+Mi casa tiene una terraza. = Mój dom ma taras. ; W moim domu jest taras.
+La calle es muy tranquila. = Ulica jest bardzo spokojna. ; Ta ulica jest bardzo spokojna.
+El parque está cerca de mi casa. = Park jest blisko mojego domu. ; Park znajduje się w pobliżu mojego domu.
+En mi barrio hay un parque. = W mojej dzielnicy jest park. ; Na moim osiedlu jest park.
+Mi ciudad es pequeña. = Moje miasto jest małe.
+El ático está lejos del centro. = Mieszkanie na ostatnim piętrze jest daleko od centrum. ; Apartament na ostatnim piętrze znajduje się daleko od centrum.
+La parada del metro está al lado del parque. ; La parada de metro está al lado del parque. = Przystanek metra jest obok parku. ; Stacja metra znajduje się obok parku. ; Stacja metra jest obok parku.

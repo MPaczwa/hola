@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <script>
 const THEME_KEY = 'hola-theme-v1';
-const THEME_IDS = ['classic', 'ocean', 'midnight', 'pastel', 'sunset'];
+const THEME_IDS = ['classic', 'ocean', 'midnight', 'pastel', 'sunset', 'mono'];
 document.documentElement.dataset.theme = 'classic';
 try {
   const savedTheme = localStorage.getItem(THEME_KEY);
@@ -185,10 +185,34 @@ textarea.field{resize:none;line-height:1.35}
 .inline .field{flex:1;min-width:0}
 
 /* ---------- home ---------- */
-.today{background:var(--surface);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-.today h2{font:700 26px/1.15 var(--serif);margin-top:4px;text-wrap:balance}
-.today p{color:var(--muted);font-size:15px;margin-top:4px}
+.today{background:var(--surface);border:1px solid var(--panel-edge);border-radius:20px;padding:clamp(20px,5vw,32px);display:grid;gap:20px;box-shadow:0 3px 14px color-mix(in srgb,var(--ink) 5%,transparent)}
+.today h2{font:700 clamp(25px,6vw,32px)/1.15 var(--serif);letter-spacing:-.02em}
+.today p,.home-destination small{display:block;color:var(--muted);font-size:15px;margin-top:5px}
+.today .tile{width:44px;height:44px;border-radius:14px}
+.today-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
+.today-actions .link{min-height:44px;display:inline-flex;align-items:center}
+.home-destination,.home-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 14px;padding:20px;border:1px solid var(--panel-edge);border-radius:16px;background:var(--surface)}
+.home-destination strong{font:700 22px/1.2 var(--serif)}
+.home-progress{background:transparent;border:0;padding:4px 6px;font-size:15px}
+.home-progress .bar{grid-column:1/-1;margin:0;height:5px}
+.home-progress span:nth-child(2){font-variant-numeric:tabular-nums;color:var(--muted)}
+.room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.room-card,.room-figure{background:var(--surface);border:1px solid var(--panel-edge);border-radius:16px;padding:12px}
+.room-card{display:grid;gap:4px}
+.room-card strong{font-size:16px}
+.room-card small{font-size:13px;color:var(--muted)}
+.room-figure{margin:0;display:grid;gap:12px}
+.room-figure figcaption{font-weight:600}
+.room-art{display:block;width:100%;height:auto;color:var(--accent-ink)}
+.room-lines{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.room-wall,.room-lines .paper{fill:var(--surface)}
+.room-floor,.room-lines .wood{fill:var(--fill)}
+.room-lines .glass,.room-lines .fabric{fill:var(--tint)}
+.room-pin circle{fill:var(--accent);stroke:var(--surface);stroke-width:1.2}
+.room-pin text{font:700 11px var(--sans);text-anchor:middle;fill:var(--on-accent)}
+.room-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+.room-labels button{min-height:44px;padding:5px 0;border:0;background:none;color:var(--accent-ink);display:flex;gap:7px;align-items:center;text-align:left;font-size:14px}
+.room-labels b{border-radius:50%;width:21px;height:21px;display:grid;place-items:center;flex:none;background:var(--tint);font-size:12px}
 .resume{background:var(--gold);color:var(--on-gold);border-radius:16px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:12px}
 .resume div{flex:1;min-width:0;font-size:14px}
 .resume strong{display:block;font-size:16px}
@@ -199,15 +223,8 @@ textarea.field{resize:none;line-height:1.35}
 .settings-view{display:flex;flex-direction:column;gap:16px}
 main.settings-leaving .wrap{animation:settings-out .16s ease-in both}
 @keyframes settings-out{to{opacity:0;transform:translateY(6px)}}
-.strip{display:grid;grid-template-columns:repeat(3,1fr)}
-.strip>div{padding:13px 6px;text-align:center;min-width:0}
-.strip>div+div{border-left:.5px solid var(--line)}
-.strip b,.stat b{display:block;font:700 26px/1.1 var(--serif);font-variant-numeric:tabular-nums}
-.strip span,.stat span{font-size:12px;color:var(--muted)}
-.quick-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.chip-card{min-width:0;background:var(--surface);border:1px solid var(--panel-edge);border-radius:16px;padding:12px;display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px;line-height:1.25;text-align:left;overflow-wrap:anywhere;transition:transform .15s}
-@media (min-width:540px){.quick-modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.chip-card:active{transform:scale(.97)}
+.stat b{display:block;font:700 26px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:var(--surface);border-radius:16px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--panel-edge)}
 .stat b{color:var(--accent-ink)}
@@ -554,8 +571,78 @@ tú puedes ; puedes = ty możesz
 nosotros / nosotras podemos ; nosotros podemos ; nosotras podemos ; podemos = my możemy
 vosotros / vosotras podéis ; vosotros podéis ; vosotras podéis ; podéis = wy możecie
 ellos / ellas / ustedes pueden ; ellos pueden ; ellas pueden ; ustedes pueden ; pueden = oni / one mogą, państwo mogą ; oni mogą ; one mogą ; państwo mogą
+
+[Dom i wyposażenie | La casa | Pomieszczenia, meble i sprzęty domowe.]
+la cocina = kuchnia
+la habitación ; el cuarto = pokój ; pomieszczenie
+el dormitorio = sypialnia
+el estudio = gabinet ; pokój do pracy | W mieszkaniu to pokój przeznaczony do pracy lub nauki.
+la terraza = taras
+el cuarto de baño ; el baño = łazienka
+el salón ; la sala de estar = salon ; pokój dzienny
+el mueble = mebel
+el sofá = sofa ; kanapa
+el sillón = fotel
+la estantería = regał ; regał na książki
+la lámpara = lampa ; lampka
+la cama = łóżko
+la mesilla de noche ; la mesa de noche ; la mesita de noche = stolik nocny ; szafka nocna
+el armario = szafa
+el lavabo = umywalka
+la ducha = prysznic ; natrysk
+la bañera = wanna
+el inodoro = toaleta ; sedes ; muszla klozetowa
+el espejo = lustro
+el fregadero = zlew ; zlewozmywak
+la nevera ; el frigorífico = lodówka ; chłodziarka
+la lavadora = pralka
+el lavavajillas = zmywarka ; zmywarka do naczyń
+el horno = piekarnik
+
+[Wyrażenia z tener | Tengo… | Powiedz, jak się czujesz i co masz.]
+Tengo hambre. = Jestem głodny. ; Jestem głodna. ; Chce mi się jeść.
+Tengo calor. = Jest mi gorąco. ; Gorąco mi.
+Tengo sed. = Chce mi się pić. ; Jestem spragniony. ; Jestem spragniona.
+Tengo dos buenos amigos. = Mam dwóch dobrych przyjaciół. ; Mam dwóch dobrych kolegów.
+Tengo 10 años. ; Tengo diez años. = Mam 10 lat. ; Mam dziesięć lat.
+Tengo un coche. = Mam samochód. ; Mam auto.
+Tengo sueño. = Chce mi się spać. ; Jestem senny. ; Jestem senna.
+Tengo una casa grande. = Mam duży dom.
+
+[Położenie | ¿Dónde está? | Powiedz, gdzie coś się znajduje.]
+delante de = przed ; z przodu | El sillón está delante del sofá. Fotel stoi przed sofą.
+al lado de = obok ; tuż obok | La mesilla está al lado de la cama. Stolik nocny stoi obok łóżka.
+cerca de = blisko ; w pobliżu | La terraza está cerca de la cocina. Taras jest blisko kuchni.
+entre… y… ; entre ... y ... ; entre … y … = między… a… ; pomiędzy… a… ; między ; pomiędzy ; między ... a ... | El sillón está entre la mesa y el sofá. Fotel stoi między stołem a sofą.
+a la izquierda de = na lewo od ; po lewej stronie ; po lewej stronie od | El horno está a la izquierda de la nevera. Piekarnik jest na lewo od lodówki.
+a la derecha de = na prawo od ; po prawej stronie ; po prawej stronie od | La nevera está a la derecha del horno. Lodówka jest na prawo od piekarnika.
+encima de = na ; nad ; na wierzchu | La lámpara está encima de la mesa. Lampa stoi na stole.
+debajo de = pod ; poniżej | El gato está debajo de la mesa. Kot jest pod stołem.
+detrás de = za ; z tyłu | La silla está detrás de la mesa. Krzesło stoi za stołem.
+lejos de = daleko od ; z dala od | Mi casa está lejos del centro. Mój dom jest daleko od centrum.
+
+[Dom i okolica | Mi barrio | Opisz mieszkanie, ulicę i najbliższą okolicę.]
+hay = jest ; są ; znajduje się ; znajdują się | En mi barrio hay un parque. W mojej dzielnicy jest park.
+muy = bardzo | Mi calle es muy tranquila. Moja ulica jest bardzo spokojna.
+mucho ; mucha ; muchos ; muchas = dużo ; wiele | Mucho espacio, mucha luz, muchos parques, muchas casas.
+poco ; poca ; pocos ; pocas = mało ; niewiele | Poco espacio, poca luz, pocos parques, pocas casas.
+la calle = ulica
+el parque = park
+el barrio = dzielnica ; osiedle
+el ático = mieszkanie na ostatnim piętrze ; apartament na ostatnim piętrze ; penthouse
+la parada de metro ; la parada del metro ; la estación de metro = przystanek metra ; stacja metra
+Vivo en una ciudad pequeña. ; Vivo en una pequeña ciudad. = Mieszkam w małym mieście.
+En mi casa hay dos dormitorios. = W moim domu są dwie sypialnie. ; W moim domu znajdują się dwie sypialnie.
+Mi casa tiene una terraza. = Mój dom ma taras. ; W moim domu jest taras.
+La calle es muy tranquila. = Ulica jest bardzo spokojna. ; Ta ulica jest bardzo spokojna.
+El parque está cerca de mi casa. = Park jest blisko mojego domu. ; Park znajduje się w pobliżu mojego domu.
+En mi barrio hay un parque. = W mojej dzielnicy jest park. ; Na moim osiedlu jest park.
+Mi ciudad es pequeña. = Moje miasto jest małe.
+El ático está lejos del centro. = Mieszkanie na ostatnim piętrze jest daleko od centrum. ; Apartament na ostatnim piętrze znajduje się daleko od centrum.
+La parada del metro está al lado del parque. ; La parada de metro está al lado del parque. = Przystanek metra jest obok parku. ; Stacja metra znajduje się obok parku. ; Stacja metra jest obok parku.
 </script>
 <script src="study.js"></script>
+<script src="rooms.js"></script>
 <script>
 'use strict';
 /* Word list: parsed from slowka.txt (embedded copy below, fresher copy fetched from the site). */
@@ -767,16 +854,25 @@ function updateLegacyVerbList(parsed){
   if(w.topic===ESSENTIAL_VERBS||w.topic===EXTRA_VERBS||w.topic==='conjugation')parsed.words.push(w);
  }
 }
-function applyWordList(text,source,at=0){
+const HOME_TOPICS=[HOUSE_TOPIC,'t-wyrażenia-z-tener','t-położenie','t-dom-i-okolica'];
+function applyWordList(text,source,at=0,upgradeCache=false){
  const parsed=WordList.parse(text);
  if(!parsed.words.length)return false;
  updateLegacyVerbList(parsed);
- TOPICS=parsed.topics;WORDS=parsed.words;listInfo={source,text,skipped:parsed.skipped,at};
+ if(upgradeCache){
+  const bundled=WordList.parse(embeddedWords), ids=new Set(parsed.words.map(w=>w.id));
+  for(const t of bundled.topics.filter(t=>HOME_TOPICS.includes(t.id))){
+   if(parsed.topics.some(old=>old.id===t.id))continue;
+   const additions=bundled.words.filter(w=>w.topic===t.id&&!ids.has(w.id));
+   if(additions.length){parsed.topics.push(t);parsed.words.push(...additions);}
+  }
+ }
+ TOPICS=parsed.topics;WORDS=parsed.words;listInfo={source,text:upgradeCache?'':text,skipped:parsed.skipped,at};
  return true;
 }
 (()=>{
  let saved=null;try{saved=JSON.parse(localStorage.getItem(LIST_KEY)||'null');}catch{}
- if(!(saved&&typeof saved.text==='string'&&applyWordList(saved.text,'file',saved.at||0)))applyWordList(embeddedWords,'embedded');
+ if(!(saved&&typeof saved.text==='string'&&applyWordList(saved.text,'file',saved.at||0,!saved.catalogVersion)))applyWordList(embeddedWords,'embedded');
 })();
 const canFetchList=!framed&&/^https?:$/.test(location.protocol);
 async function refreshWordList(manual=false){
@@ -786,7 +882,7 @@ async function refreshWordList(manual=false){
   if(!res.ok)throw Error('http');
   const text=await res.text(), now=Date.now();
   if(/^\s*</.test(text)||!WordList.parse(text).words.length){if(manual)toast('Plik slowka.txt jest pusty albo uszkodzony.');return;}
-  try{localStorage.setItem(LIST_KEY,JSON.stringify({text,at:now}));}catch{}
+  try{localStorage.setItem(LIST_KEY,JSON.stringify({text,at:now,catalogVersion:5}));}catch{}
   if(text===listInfo.text){listInfo.at=now;listInfo.source='file';if(manual){toast('Lista słówek jest aktualna.');showWordList();}return;}
   if(session||numberSession||(sheetEl.open&&!manual&&!$('#welcome-form'))){if(manual)toast('Nowa lista wczyta się po zakończeniu sesji.');return;}
   const before=WORDS.length;
@@ -969,38 +1065,71 @@ function render(){
 
 /* ---------- screens ---------- */
 function pendingCard(){const p=profile().pending;if(!p)return '';return `<div class="resume"><div><strong>Niedokończona sesja</strong>${esc(modeLabel(p.type))} · ${p.results?.length||0} z ${p.queueIds?.length||0}</div><button class="btn small" data-action="resume-session">Dokończ</button></div>`;}
+function houseGroup(scope){
+ if(!scope.startsWith(HOUSE_TOPIC+'/'))return null;
+ const key=scope.slice(HOUSE_TOPIC.length+1);
+ return Object.hasOwn(HOUSE_GROUPS,key)?HOUSE_GROUPS[key]:null;
+}
+function inTopic(w,id){
+ if(w.topic===id)return true;
+ const group=houseGroup(id);
+ if(id!==HOUSE_TOPIC&&!group)return false;
+ const houseWord=w.topic===HOUSE_TOPIC||(w.topic==='basics'&&['la casa','la mesa','la silla'].includes(w.es));
+ if(!group||!houseWord)return houseWord;
+ return group.words?group.words.includes(w.es):w.es===group.es||group.objects.some(([es])=>w.es===es);
+}
+function renderHouse(scope){
+ const t=topic(HOUSE_TOPIC),group=houseGroup(scope),list=words().filter(w=>inTopic(w,scope));
+ const href=key=>'#topic-'+encodeURIComponent(HOUSE_TOPIC)+(key?'/'+key:'');
+ chrome({plain:group?.name||t.name,title:esc(group?.name||t.name),eyebrow:esc(group?.es||t.es),sub:`${list.length} ${plural(list.length,'fiszka','fiszki','fiszek')} · ${list.filter(mastered).length} opanowanych`,back:group?{href:href('').slice(1),label:'Dom'}:{href:'topics',label:'Słownik'},actions:addAction(HOUSE_TOPIC)});
+ const practice=`<div class="btn-row"><button class="btn primary" data-action="setup" data-type="flash" data-topic="${esc(scope)}">${icon('cards')}Fiszki</button><button class="btn tint" data-action="setup" data-type="choice" data-topic="${esc(scope)}">${icon('checkc')}Test</button></div>`;
+ const entries=Object.entries(HOUSE_GROUPS);
+ const collections=group?'':`<section class="section"><div class="section-head"><h2>Pomieszczenia i meble</h2></div><div class="group">${entries.filter(([,g])=>g.words).map(([key,g])=>`<a class="row tap" href="${href(key)}"><span class="row-main">${g.name}</span>${icon('chevR','chev')}</a>`).join('')}</div></section>
+ <section class="section"><div class="section-head"><h2>W pokojach</h2></div><div class="room-grid">${entries.filter(([,g])=>g.drawing).map(([key,g])=>`<a class="room-card" href="${href(key)}">${roomDiagram(g,false)}<strong>${g.name}</strong><small lang="es">${g.es}</small></a>`).join('')}</div></section>`;
+ let figure='';
+ if(group?.drawing){
+  const labels=group.objects.map(([es],i)=>{
+   const w=list.find(word=>word.es===es);
+   return w?`<button data-action="word" data-id="${esc(w.id)}"><b>${i+1}</b><span lang="es">${esc(w.es)}</span></button>`:`<span><b>${i+1}</b> <span lang="es">${esc(es)}</span></span>`;
+  }).join('');
+  figure=`<figure class="room-figure"><figcaption>Co jest w pokoju?</figcaption>${roomDiagram(group,true)}<div class="room-labels">${labels}</div></figure>`;
+ }
+ body(`${practice}${collections}${figure}<section class="section"><div class="section-head"><h2>${group?'Słówka':'Wszystkie słówka'}</h2></div><div class="group">${list.map(wordRow).join('')}</div></section>`);
+}
 function topicRow(t){
- const list=words().filter(w=>w.topic===t.id),known=list.filter(mastered).length,pct=list.length?Math.round(known/list.length*100):0;
+ const list=words().filter(w=>inTopic(w,t.id)),known=list.filter(mastered).length,pct=list.length?Math.round(known/list.length*100):0;
  return `<a class="row tap has-icon" href="#topic-${encodeURIComponent(t.id)}"><span class="tile" style="--tile:${esc(t.color||'#e2eadc')};--tile-ink:${esc(t.ink||'#6e8361')}">${icon(t.icon)}</span><span class="row-main"><span class="row-title">${esc(t.name)}</span><span class="row-sub"><span lang="es">${esc(t.es||'Tu colección')}</span> · ${list.length} ${plural(list.length,'fiszka','fiszki','fiszek')}</span><span class="bar" role="img" aria-label="Opanowano ${pct}%"><i style="width:${pct}%"></i></span></span><span class="row-value">${known}/${list.length}</span>${icon('chevR','chev')}</a>`;
 }
 function renderHome(){
- const p=profile(), named=p.name!=='Mój profil', all=words();
- const due=dueWords().length, unseen=all.filter(w=>!progress(w).seen).length, learned=all.filter(mastered).length;
- const daily=due+unseen, n=Math.min(10,daily||all.length);
- chrome({plain:named?p.name:'Dziś',eyebrow:esc(new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})),title:named?`¡Hola, ${esc(p.name)}!`:'¡Hola!',sub:'<span lang="es">Un poquito cada día.</span> Odrobina każdego dnia.',
-  actions:addAction()});
- const head=due?`${due} ${plural(due,'słówko','słówka','słówek')} do powtórki`:unseen?`${unseen} ${plural(unseen,'nowe słówko','nowe słówka','nowych słówek')} czeka`:'Wszystko powtórzone';
- const sub=due&&unseen?`i ${unseen} ${plural(unseen,'nowe','nowe','nowych')} w kolejce.`:due?'Krótka sesja wystarczy, żeby je utrwalić.':unseen?'Zacznij od dziesięciu fiszek.':'Możesz przećwiczyć dowolny dział jeszcze raz.';
- body(`${pendingCard()}
- <section class="today"><div><p class="kicker">Dzisiejsza porcja</p><h2>${head}</h2><p>${sub}</p></div>
-  <div class="btn-row"><button class="btn primary" data-action="quick">Zacznij · ${n} ${plural(n,'fiszka','fiszki','fiszek')}</button><button class="btn tint" style="flex:0 0 auto;padding:0 18px" data-action="setup" data-type="flash">Ustaw</button></div></section>
- <div class="group strip"><div><b>${streak()}</b><span>${plural(streak(),'dzień','dni','dni')} z rzędu</span></div><div><b>${learned}<small style="font-size:.55em;color:var(--faint)">/${all.length}</small></b><span>opanowane</span></div><div><b>${due}</b><span>do powtórki</span></div></div>
- <section class="section"><div class="section-head"><h2>Szybki trening</h2><a class="link" href="#learn">Wszystkie tryby</a></div>
-  ${numberLink()}<div class="quick-modes">${MODES.map((m,i)=>`<button class="chip-card" data-action="setup" data-type="${m.id}">${modeTile(m,i)}<span>${m.name}</span></button>`).join('')}</div></section>
- <section class="section"><div class="section-head"><h2>Działy</h2><a class="link" href="#words">Wszystkie słówka</a></div>
-  <div class="group">${topics().map(topicRow).join('')}</div></section>`);
+ const p=profile(),named=p.name!=='Mój profil',all=words(),due=dueWords().length;
+ const learned=all.filter(mastered).length,unseen=all.filter(w=>!progress(w).seen).length;
+ const n=Math.min(10,due+unseen||all.length), pending=p.pending;
+ chrome({plain:named?p.name:'Dziś',eyebrow:esc(new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})),title:named?`¡Hola, ${esc(p.name)}!`:'¡Hola!',actions:addAction()});
+ const description=pending?`${esc(modeLabel(pending.type))} · ${pending.results?.length||0} z ${pending.queueIds?.length||0} ukończonych`:due?`${n} ${plural(n,'fiszka','fiszki','fiszek')} · Najpierw słówka do powtórki.`:`${n} ${plural(n,'fiszka','fiszki','fiszek')} z Twoich działów.`;
+ body(`<section class="today"><span class="tile">${icon('cards')}</span><div><h2>Szybki trening</h2><p>${description}</p></div>
+ <div class="today-actions"><button class="btn primary" data-action="${pending?'resume-session':'quick'}">${pending?'Dokończ sesję':'Zacznij trening'}${icon('chevR')}</button><a class="link" href="#learn">Wybierz tryb</a></div></section>
+ <a href="#topics" class="home-destination"><span><strong>Działy</strong><small>Wybierz temat do nauki</small></span>${icon('chevR','chev')}</a>
+ <a href="#stats" class="home-progress"><span>Opanowane fiszki</span><span>${learned} / ${all.length}</span><span class="bar"><i style="width:${all.length?100*learned/all.length:0}%"></i></span></a>`);
 }
 function renderLearn(){
- chrome({plain:'Nauka',title:'Tryby nauki',sub:'Słówka i liczebniki po hiszpańsku.'});
- body(`${pendingCard()}${numberLink()}
- <div class="group">${MODES.map((m,i)=>`<button class="row tap has-icon" data-action="setup" data-type="${m.id}">${modeTile(m,i)}<span class="row-main"><span class="row-title">${m.name}</span><span class="row-sub">${m.description}</span></span>${icon('chevR','chev')}</button>`).join('')}</div>
- <p class="caption">Pomysł na krótką sesję: poznaj słowa na fiszkach, sprawdź je wpisywaniem, a potem wróć do błędów. Zakres „Nowe i do powtórki” wybiera słowa według terminu powtórki.</p>`);
+ chrome({plain:'Nauka',title:'Tryby nauki'});
+ const group=(title,ids)=>`<section class="section"><div class="section-head"><h2>${title}</h2></div><div class="group">${ids.map((id,i)=>{
+  const m=MODES.find(mode=>mode.id===id);
+  return `<button class="row tap has-icon" data-action="setup" data-type="${m.id}">${modeTile(m,i)}<span class="row-main"><span class="row-title">${m.name}</span><span class="row-sub">${m.description}</span></span>${icon('chevR','chev')}</button>`;
+ }).join('')}</div></section>`;
+ body(`${pendingCard()}${group('Słówka i frazy',['flash','typing','choice','match','mixed'])}${group('Słuchanie i gramatyka',['dictation','listening','articles','conjugation'])}${numberLink()}`);
 }
 function wordRow(w){
  const p=progress(w);
  return `<div class="row word"><button class="row-main rowbtn" data-action="word" data-id="${esc(w.id)}"><span class="es" lang="es">${esc(w.es)}</span><span class="row-sub">${esc(w.pl)}</span></button>${mastered(w)?'<span class="dot" role="img" aria-label="opanowane"></span>':''}<button class="icon-btn" data-action="speak" data-id="${esc(w.id)}" aria-label="Posłuchaj: ${esc(w.es)}">${icon('speaker')}</button><button class="icon-btn ${p.favorite?'on':''}" data-action="favorite" data-id="${esc(w.id)}" aria-label="Ulubione: ${esc(w.es)}" aria-pressed="${!!p.favorite}">${icon('star')}</button></div>`;
 }
-function filteredWords(){return words().filter(w=>(filter.topic==='all'||w.topic===filter.topic)&&(filter.kind!=='custom'||w.custom)&&(filter.kind!=='favorites'||progress(w).favorite)&&(filter.kind!=='learned'||mastered(w))&&normalize(w.es+' '+w.pl,false).includes(normalize(filter.query,false)));}
+function filteredWords(){
+ const query=normalize(filter.query,false);
+ return words().filter(w=>(filter.topic==='all'||inTopic(w,filter.topic))
+  &&(filter.kind!=='custom'||w.custom)&&(filter.kind!=='favorites'||progress(w).favorite)
+  &&(filter.kind!=='learned'||mastered(w))
+  &&(!query||[w.es+' '+w.pl,...(w.altEs||[]),...(w.altPl||[])].some(value=>normalize(value,false).includes(query))));
+}
 function wordResults(){const list=filteredWords();return `<p class="caption">${list.length} ${plural(list.length,'fiszka','fiszki','fiszek')}</p>${list.length?`<div class="group">${list.map(wordRow).join('')}</div>`:'<div class="empty"><h2>Nic tu nie ma</h2><p>Zmień wyszukiwanie albo filtr.</p></div>'}`;}
 function renderDict(){
  const isWords=route==='words';
@@ -1008,7 +1137,9 @@ function renderDict(){
  const seg=`<div class="seg" role="tablist"><button role="tab" aria-selected="${!isWords}" class="${isWords?'':'on'}" data-action="seg" data-to="topics">Działy</button><button role="tab" aria-selected="${isWords}" class="${isWords?'on':''}" data-action="seg" data-to="words">Słówka</button></div>`;
  if(!isWords){
   const allVerbs=hasVerbCategories()?`<button class="row tap has-icon" data-action="setup" data-type="flash" data-topic="${ALL_VERBS}"><span class="tile">${icon('cards')}</span><span class="row-main"><span class="row-title">Wszystkie czasowniki</span><span class="row-sub">Ćwicz bezokoliczniki z obu kategorii</span></span>${icon('chevR','chev')}</button>`:'';
-  body(`${seg}<div class="group">${topics().map(t=>topicRow(t)+(t.id===EXTRA_VERBS?allVerbs:'')).join('')}</div><button class="btn tint block" data-action="new-topic">${icon('plus')}Nowy dział</button>`);return;
+  const catalog=topics();
+  const section=(name,list)=>list.length?`<section class="section"><div class="section-head"><h2>${name}</h2></div><div class="group">${list.map(t=>topicRow(t)+(t.id===EXTRA_VERBS?allVerbs:'')).join('')}</div></section>`:'';
+  body(`${seg}${section('Dom i codzienne rozmowy',catalog.filter(t=>HOME_TOPICS.includes(t.id)))}${section('Podstawy hiszpańskiego',catalog.filter(t=>!t.custom&&!HOME_TOPICS.includes(t.id)))}${section('Moje działy',catalog.filter(t=>t.custom))}<button class="btn tint block" data-action="new-topic">${icon('plus')}Nowy dział</button>`);return;
  }
  body(`${seg}
  <div class="search">${icon('search')}<input id="word-search" class="field" type="search" placeholder="Szukaj po polsku lub hiszpańsku" aria-label="Szukaj słówek" value="${esc(filter.query)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
@@ -1027,6 +1158,7 @@ function conjugationTable(list){
  return `<div class="conjugation-tables">${tables.join('')}</div><p class="caption">W teście odmiany wystarczy wpisać samą formę czasownika.</p>`;
 }
 function renderTopic(id){
+ if(topic(HOUSE_TOPIC)&&(id===HOUSE_TOPIC||houseGroup(id))){renderHouse(id);return;}
  const t=topic(id);
  if(!t){chrome({plain:'Słownik',title:'Nie ma takiego działu',back:{href:'topics',label:'Słownik'}});body('<a class="btn primary block" href="#topics">Wróć do działów</a>');return;}
  const list=words().filter(w=>w.topic===id);
@@ -1081,7 +1213,8 @@ const THEMES={
  ocean:{name:'Ocean',preview:['#103b59','#ecf5f8','#fcfeff','#76dfd3']},
  midnight:{name:'Midnight',preview:['#211c39','#171425','#493b60','#c7afff']},
  pastel:{name:'Pastel',preview:['#55436c','#f7f1fb','#fffafd','#f2d2e2']},
- sunset:{name:'Sunset',preview:['#7b303d','#fdf0e7','#fffbf5','#ffb982']}
+ sunset:{name:'Sunset',preview:['#7b303d','#fdf0e7','#fffbf5','#ffb982']},
+ mono:{name:'Monochrom',preview:['#191919','#f6f6f4','#fff','#424242']}
 };
 const themeName=()=>THEMES[document.documentElement.dataset.theme].name;
 function syncThemeColor(){
@@ -1130,7 +1263,9 @@ function saveSpeech(){const f=new FormData($('#speech-form'));profile().speech={
 function wordSheet(id){
  const w=words().find(w=>w.id===id);if(!w)return;const p=progress(w);
  const status=mastered(w)?'Opanowane':p.seen?'W nauce':'Nowe';
+ const variants=HOME_TOPICS.includes(w.topic)?(w.altEs||[]).filter(es=>normalize(es).replace(/…/g,'')!==normalize(w.es).replace(/…/g,'')):[];
  sheet(topic(w.topic)?.name||'Słówko',`<div><p class="big-word" lang="es">${esc(w.es)}</p><p class="big-pl">${esc(w.pl)}</p></div>
+ ${variants.length?`<p><span class="row-sub">Także po hiszpańsku</span><br><span lang="es">${esc(variants.join(', '))}</span></p>`:''}
  ${w.note?`<div class="note">${esc(w.note)}</div>`:''}
  <div class="group"><div class="row"><span class="row-main">Stan</span><span class="row-value">${status}</span></div>${p.seen?`<div class="row"><span class="row-main">Odpowiedzi</span><span class="row-value">${p.correct} z ${p.seen} poprawnych</span></div><div class="row"><span class="row-main">Następna powtórka</span><span class="row-value">${p.due<=Date.now()?'teraz':new Date(p.due).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}</span></div>`:''}${(w.altPl||[]).length?`<div class="row"><span class="row-main">Też poprawne</span><span class="row-value" style="white-space:normal;text-align:right">${esc(w.altPl.join(', '))}</span></div>`:''}</div>
  <div class="btn-row"><button class="btn primary" data-action="speak" data-id="${esc(w.id)}">${icon('speaker')}Posłuchaj</button><button class="btn tint" data-action="favorite" data-id="${esc(w.id)}" data-sheet="1">${icon('star')}${p.favorite?'Usuń z ulubionych':'Do ulubionych'}</button></div>
@@ -1231,7 +1366,7 @@ function confirmImport(){
 }
 
 /* ---------- study sessions ---------- */
-function articleOf(w){const match=/^(el|la|los|las)\s+(.+)$/i.exec(w.es);return match&&!/^\p{Lu}/u.test(match[2])?{answer:match[1].toLowerCase(),noun:match[2]}:null;}
+function articleOf(w){if(/[.!?…]$/u.test(w.es.trim()))return null;const match=/^(el|la|los|las)\s+(.+)$/i.exec(w.es);return match&&!/^\p{Lu}/u.test(match[2])?{answer:match[1].toLowerCase(),noun:match[2]}:null;}
 function verbOf(w){if(!w.verb||w.custom)return null;const i=w.es.lastIndexOf(' ');return i<0?null:{verb:w.verb,person:w.es.slice(0,i),answer:w.es.slice(i+1)};}
 function questionFor(w,type,direction){
  const target=direction==='es-pl'?'pl':'es',source=target==='pl'?'es':'pl';
@@ -1274,7 +1409,7 @@ function setup(type='flash',topicId='all'){
  sheet('Jak dziś ćwiczymy?',`<form id="session-form">
  <div><div class="group">
   <label class="row"><span class="row-main">Tryb</span><select id="session-type" name="type">${MODES.map(m=>`<option value="${m.id}" ${m.id===type?'selected':''}>${m.name}</option>`).join('')}</select></label>
-  <label class="row"><span class="row-main">Dział</span><select id="session-topic" name="topic"><option value="all">Wszystkie działy</option>${hasVerbCategories()?`<option value="${ALL_VERBS}" ${topicId===ALL_VERBS?'selected':''}>Wszystkie czasowniki</option>`:''}${topics().map(t=>`<option value="${esc(t.id)}" ${topicId===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
+  <label class="row"><span class="row-main">Dział</span><select id="session-topic" name="topic"><option value="all">Wszystkie działy</option>${houseGroup(topicId)?`<option value="${esc(topicId)}" selected>Dom · ${esc(houseGroup(topicId).name)}</option>`:''}${hasVerbCategories()?`<option value="${ALL_VERBS}" ${topicId===ALL_VERBS?'selected':''}>Wszystkie czasowniki</option>`:''}${topics().map(t=>`<option value="${esc(t.id)}" ${topicId===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
   <label class="row"><span class="row-main">Zakres</span><select id="session-pool" name="pool">${[['all','Wszystkie słówka'],['daily','Nowe i do powtórki'],['difficult','Te, w których był błąd'],['favorites','Ulubione'],['custom','Tylko moje']].map(([v,l])=>`<option value="${v}" ${v===pool?'selected':''}>${l}</option>`).join('')}</select></label>
  </div><p class="help" id="mode-help"></p></div>
  <div><span class="label" id="dir-label">Kierunek</span><div class="seg" id="dir-seg" role="radiogroup" aria-labelledby="dir-label">${radio('direction','es-pl','Hiszpański → polski',dir)}${radio('direction','pl-es','Polski → hiszpański',dir)}</div></div>
@@ -1287,7 +1422,7 @@ function setup(type='flash',topicId='all'){
 }
 function updateModeHelp(){const type=$('#session-type')?.value;if(!type)return;$('#mode-help').textContent=MODES.find(m=>m.id===type)?.description||'';const fixed=FIXED_DIR.includes(type);$('#dir-seg').classList.toggle('disabled',fixed);$$('#dir-seg input').forEach(el=>el.disabled=fixed);$('#strict-setting').hidden=type==='typing';$('#typing-grade-help').hidden=type!=='typing';}
 async function beginSession({type,topicId,pool,count,direction,strict},fail,busy=()=>{}){
- let list=words().filter(w=>topicId==='all'||(topicId===ALL_VERBS?isVerbTopic(w.topic):w.topic===topicId));
+ let list=words().filter(w=>topicId==='all'||(topicId===ALL_VERBS?isVerbTopic(w.topic):inTopic(w,topicId)));
  if(type==='articles')list=list.filter(articleOf);if(type==='conjugation')list=list.filter(verbOf);
  if(pool==='daily')list=list.filter(w=>!progress(w).seen||progress(w).due<=Date.now());
  if(pool==='difficult')list=list.filter(w=>progress(w).seen>progress(w).correct);
@@ -1299,7 +1434,7 @@ async function beginSession({type,topicId,pool,count,direction,strict},fail,busy
  }
  if(type==='match'){const seenEs=new Set(),seenPl=new Set();list=shuffle(list).filter(w=>{const e=normalize(w.es),p=normalize(w.pl);if(seenEs.has(e)||seenPl.has(p))return false;seenEs.add(e);seenPl.add(p);return true;});if(list.length<2){fail('Do par potrzebne są przynajmniej dwa słówka z różnymi tłumaczeniami.');return;}}
  const n=count==='all'?list.length:Number(count);
- const topicName=topicId===ALL_VERBS?'Wszystkie czasowniki':topicId==='all'?'Wszystkie działy':topic(topicId).name;
+ const topicName=topicId===ALL_VERBS?'Wszystkie czasowniki':topicId==='all'?'Wszystkie działy':(houseGroup(topicId)||topic(topicId)).name;
  session={id:uid(),mode:type==='flash'?'flash':'quiz',type,topicId,topicName,direction:['dictation','listening'].includes(type)?'es-pl':direction,strict,queue:learningQueue(list,pool,n),index:0,revealed:false,answered:false,correct:0,results:[],finished:false};
  closeSheet(true);checkpoint();renderSession();
 }
